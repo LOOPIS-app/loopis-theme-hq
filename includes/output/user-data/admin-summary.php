@@ -20,7 +20,6 @@ wp_enqueue_script('loopis-tabs', LOOPIS_THEME_URI . '/assets/js/tabs.js', array(
     <div class="tab-nav">
         <nav class="tab-navbar">
             <a href="#" class="tab-link" data-tab="tab-info">👤</a>
-            <a href="#" class="tab-link" data-tab="tab-payments">💰</a>
             <a href="#" class="tab-link" data-tab="tab-activity">🧮</a>
             <a href="#" class="tab-link" data-tab="tab-ledger">📕</a>
             <a href="#" class="tab-link" data-tab="tab-posts">🎁</a>
@@ -34,19 +33,14 @@ wp_enqueue_script('loopis-tabs', LOOPIS_THEME_URI . '/assets/js/tabs.js', array(
         <div id="tab-info" class="tab-panel">
         <p class="small">💡 <?php echo $first_name;?>s användardata.</p>
 
+            <?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-account.php'; ?>
             <?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/member-registry.php'; ?>
             <?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-stats.php'; ?>
-            <?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-account.php'; ?>
-
-        </div><!--tab-panel-->
-
-        <!-- Payments Tab -->
-        <div id="tab-payments" class="tab-panel">
-            <p class="small">💡 <?php echo $first_name;?>s betalningar till föreningen.</p>
-            <h7>📒 <?php echo $first_name;?>s kvitton</h7>
+            <h7>📒 <?php echo $first_name;?>s betalningar</h7>
             <hr>
             <?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-payments.php'; ?>
-        </div>
+
+        </div><!--tab-panel-->
 
         <!-- Activity Tab -->
         <div id="tab-activity" class="tab-panel">

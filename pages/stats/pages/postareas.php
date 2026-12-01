@@ -64,8 +64,11 @@ $user_postarea_remaining = 100 - $user_postarea_count;
 
     <?php if ( !is_user_logged_in() || $user_postarea_count < 100 ) : ?>
     <div class="span-list">
-        <span class="mega-link"><a href="<?php echo esc_url('https://staging.loopis.app/faq/rekrytering');?>">📡 Hjälp till att rekrytera</a></span><br>
-        <span class="mega-link"><a href="<?php echo esc_url('https://staging.loopis.app/faq/hur-startar-man-loopis');?>">📌 Hur startar man LOOPIS?</a></span>
+        <?php if ( !is_user_logged_in() ) { ?>
+            <span class="mega-link"><a href="<?php echo esc_url(get_signup_url()); ?>">📋 Bli medlem</a></span><br>
+        <?php } ?>
+        <!--span class="mega-link"><a href="<?php echo esc_url(home_url('/faq/rekrytering')); ?>">📡 Hjälp till att rekrytera</a></span><br-->
+        <span class="mega-link"><a href="<?php echo esc_url(home_url('/faq/hur-startar-man-loopis')); ?>">📌 Hur startar man LOOPIS?</a></span>
     </div>
     <?php endif; ?>
 

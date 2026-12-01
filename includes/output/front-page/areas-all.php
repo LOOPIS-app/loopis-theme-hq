@@ -2,8 +2,6 @@
 /**
  * List of area blog posts corresponding to subsites available to the current user.
  * 
- * The posts link to the blog post.
- * 
  * Posts in category 'private' only appear to admin and users with access to the respective subsite.
  */
 
@@ -60,9 +58,7 @@ $can_access_all_private_areas = current_user_can('manage_options') || current_us
     $count_total = $the_query->post_count;
     ?>
 
-<!-- Output -->    
-
-<!-- Area posts -->
+<!-- Output area posts -->
 <div class="post-list">
     <?php if ($the_query->have_posts()) : ?>
         <?php while ($the_query->have_posts()) : $the_query->the_post(); ?>
@@ -72,3 +68,6 @@ $can_access_all_private_areas = current_user_can('manage_options') || current_us
 <?php endif; ?>
 
 <?php wp_reset_postdata(); ?>
+
+<p>Vill du ha LOOPIS i ditt område? Läs mer här:<br>
+<span class="mega-link"><a href="<?php echo esc_url(home_url('stats/?view=pages/postareas')); ?>">⚡️ Stötta område</a></span></p>
