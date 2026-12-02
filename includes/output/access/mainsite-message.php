@@ -22,9 +22,10 @@ if (is_user_logged_in()) {
             echo '</div>';
         } elseif ( $user_primary_blog == '1' ) {
             // Member with mainsite as primary blog
+            $user_postarea = get_user_meta($user_id, 'wpum_postarea', true);
             echo '<div class="loopis-message success">';
-            echo '<p>LOOPIS finns inte i ditt område ännu. Vi meddelar dig när ni är 100 medlemmar. Hjälp till att bli fler! </p>';
-            echo '<span class="mega-link"><a href="'.esc_url(home_url('stats/?view=pages/postareas')).'">⚡️ Stötta område</a></span></p>';
+            echo '<p>LOOPIS finns inte i <b>' . esc_html($user_postarea) . '</b> ännu: <span class="big-link"><a href="'.esc_url(home_url('stats/?view=pages/postareas')).'">⚡️ Stötta område</a></span></p>';
+            echo '<p>Om LOOPIS finns nära dig: <span class="big-link"><a href="'.esc_url(home_url('/user/?view=member-area')).'">📍 Välj område</a></span></p>';
             echo '</div>';
         } elseif ( $user_primary_blog > '1' ) {
             // Member with a subsite as primary blog
