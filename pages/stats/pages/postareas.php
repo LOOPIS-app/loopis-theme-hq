@@ -80,8 +80,8 @@ $user_postarea_remaining = 100 - $user_postarea_count;
     <hr>
 
     <?php foreach ($postarea_counts as $postarea => $count) : ?>
-        <div style="display: flex; justify-content: space-between; <?php echo ($postarea === $user_postarea) ? 'font-weight: bold;' : ''; ?>">
-            <span><?php echo ($count >= 100) ? '✅' : '⏳'; ?> <span style="<?php echo ($postarea === $user_postarea) ? 'font-size: 20px;' : ''; ?>"><?php echo esc_html($postarea); ?></span></span>
+        <div style="display: flex; justify-content: space-between; <?php echo (is_user_logged_in() && $postarea === $user_postarea) ? 'font-weight: bold;' : ''; ?>">
+            <span><?php echo ($count >= 100) ? '✅' : '⏳'; ?> <span style="<?php echo (is_user_logged_in() && $postarea === $user_postarea) ? 'font-size: 20px;' : ''; ?>"><?php echo esc_html($postarea); ?></span></span>
             <span><?php echo esc_html($count); ?></span>
         </div>
         <hr style="border: none; background-color: #E5E5E5 !important; border-top: 1px solid #E5E5E5 !important; margin: 2px 0;">

@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p>👤 Namn: <b><?php echo esc_html(trim($user->first_name . ' ' . $user->last_name)); ?></b></p>
 <p>✉ E-postadress: <b><?php echo antispambot($user->user_email); ?></b></p>
 <p>📱 Mobilnummer: <b><?php echo antispambot($user->wpum_phone); ?></b></p>
-<p>🗺️ Postnummer: <b><?php echo antispambot($user->wpum_postcode); ?></b></p>
+<p>🗺️ Postnummer: <b><?php echo antispambot($user->wpum_postcode); ?></b> (<?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-postarea.php'; ?>)</p>
 <p>🚦 Medlemskap: <b><?php include LOOPIS_THEME_HQ_DIR . '/includes/output/user-data/user-active.php'; ?></b></p>
 </div>
 <p><span class="mega-link white"><a href="<?php echo esc_url(home_url('/user/?view=member-data')); ?>">🖊 Ändra uppgifter</a></span></p>
