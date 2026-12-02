@@ -36,7 +36,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['loopis_location_blo
 
 <h3>📍 Välj område</h3>
 <hr>
-<p class="small">💡 För dig som har ett LOOPIS-område nära.</p>
+<p class="small">💡 För dig som vill börja använda LOOPIS.</p>
 
 <?php
 // Member output
@@ -53,10 +53,13 @@ if (in_array('member', $user_roles, true)) : ?>
 
     <?php 
     // Member with the mainsite as primary blog
-    } elseif ( $user_primary_blog == '1' ) { ?>
-    <div class="loopis-message success">
-    <p><b>⏳ Du väntar på ett nytt LOOPIS-område?</b></p>
-    </div>
+    } elseif ( $user_primary_blog == '1' ) {  ?>
+        <div class="loopis-message warning">
+        <h5>⚠️ Innan du väljer!</h5>
+        <hr>
+        <p><b>Välj bara ett område om du vill använda det!</b></p>
+        <p>Du ska kunna hämta och lämna saker i ditt område inom 1-3 dygn.</p>
+        </div>
         <?php
         include_once LOOPIS_THEME_HQ_DIR . '/includes/forms/area-selector.php';
         loopis_render_area_selector_form(); ?>
@@ -65,10 +68,10 @@ if (in_array('member', $user_roles, true)) : ?>
      // Member with no primary blog
      // Should not happen because it is set to 1 on start page if the users postarea doesn't match any existing blog
     } elseif ( empty($user_primary_blog) ) { ?>
-    <div class="loopis-message success">
-    <p>⏳ Du har inte valt något LOOPIS-område...</p>
-    </div>
-            <?php
+        <div class="loopis-message success">
+        <p>⏳ Du har inte valt något LOOPIS-område...</p>
+        </div>
+        <?php
         include_once LOOPIS_THEME_HQ_DIR . '/includes/forms/area-selector.php';
         loopis_render_area_selector_form(); ?>
 
@@ -77,17 +80,8 @@ if (in_array('member', $user_roles, true)) : ?>
     <?php
     // Info about choosing 
     if ( $user_primary_blog == '1' || empty($user_primary_blog) ) { ?>
-        
-        <div class="loopis-message warning">
-        <h5>⚠️ Innan du väljer!</h5>
-        <hr>
-        <p><b>Välj bara ett område om du vill använda det!</b></p>
-        <p>Du ska kunna hämta och lämna saker i ditt område inom 1-3 dygn.</p>
-        </div>
-
-        <p>Vänta med att välja om du vill ha ett område närmre dig:</p>
-        <p><span class="mega-link"><a href="<?php echo esc_url(home_url('stats/?view=pages/postareas')); ?>">⚡️ Stötta område</a></span></p>
-
+        <p>Vänta med att välja om du vill ha ett område närmre dig:<br>
+        <span class="mega-link"><a href="<?php echo esc_url(home_url('stats/?view=pages/postareas')); ?>">⚡️ Stötta område</a></span></p>
         <p class="info">💡 Frågor om våra områden? Skriv till <span class="link"><a href="mailto:admin@loopis.app">✉️ admin@loopis.app</a></span></p>
     <?php } ?>
 

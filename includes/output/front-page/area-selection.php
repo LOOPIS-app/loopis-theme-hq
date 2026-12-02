@@ -1,6 +1,6 @@
 <?php
 /**
- * Prompt user with no primary blog selected to choose an area.
+ * Prompt member with no primary blog selected (= new member) to choose an area.
  * 
  * The users postarea is used to check if a corresponding LOOPIS area (blog title) exists.
  * If no corresponding blog title exists, the users primary_blog is set to '1'.
@@ -37,15 +37,15 @@ $blog_post = !empty($blog_posts) ? $blog_posts[0] : null;
 
 // Blog post found?
 if ($blog_post) { ?>
-    <p><b>LOOPIS finns i ditt område!</b> För att använda det:<br>
+    <p>LOOPIS finns i <b><?php echo esc_html($user_postarea); ?></b>! För att använda det:<br>
     <span class="mega-link"><a href="<?php echo esc_url(home_url('/user/?view=member-area')); ?>">📍 Välj område</a></span></p> 
 <?php } else { ?>
-    <p>LOOPIS finns inte i ditt område ännu?<br>
-        Hjälp till att bli fler medlemmar! 📈<br>
+    <p>LOOPIS finns inte i <b><?php echo esc_html($user_postarea); ?></b> ännu.<br>
+    Hjälp till att bli fler medlemmar! 📈<br>
     <span class="mega-link"><a href="<?php echo esc_url(home_url('stats/?view=pages/postareas')); ?>">⚡️ Stötta område</a></span></p>
-<?php 
+    <?php 
 
-// If the user has no primary blog, set the post area to '1'
-if ( empty($user_primary_blog) ) { update_user_meta($user_id, 'primary_blog', '1'); }
-} ?>
-
+    // If the user has no primary blog, set the post area to '1'
+    if ( empty($user_primary_blog) ) { update_user_meta($user_id, 'primary_blog', '1'); }
+}
+?>

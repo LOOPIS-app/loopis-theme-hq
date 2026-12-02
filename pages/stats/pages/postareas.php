@@ -44,17 +44,18 @@ $user_postarea_remaining = 100 - $user_postarea_count;
 
     <h1>📈 Områden</h1>
     <hr>
-    <p class="small">💡 Antal medlemmar per postområde.</p>
+    <p class="small">💡 Antal medlemmar per postort.</p>
     
-    <p>Det behövs 100 medlemmar i ett postområde för att starta LOOPIS.</p>
+    <p>Det behövs 100 medlemmar i ett område för att starta LOOPIS.</p>
     
     <?php if ( is_user_logged_in() ) : ?>
     <div class="wrapped">
         <h5>📍 <?php echo esc_html($user_postarea); ?></h5>
         <hr>
-        <p>👥 Ditt postområde har <b><?php echo esc_html($user_postarea_count . ' ' . ($user_postarea_count != 1 ? 'medlemmar' : 'medlem')); ?></b>.</p>
+        <p>👥 Din postort <?php echo esc_html($user_postarea); ?> har just nu <b><?php echo esc_html($user_postarea_count . ' ' . ($user_postarea_count != 1 ? 'medlemmar' : 'medlem')); ?></b>.</p>
         <?php if ($user_postarea_count < 100) { ?>
-        <p>⚡️ Ni behöver bli ytterligare <b><?php echo esc_html($user_postarea_remaining) . ' ' . ($user_postarea_remaining != 1 ? 'medlemmar' : 'medlem'); ?></b>.</p>
+        <p>⏳ Det behövs ytterligare <b><?php echo esc_html($user_postarea_remaining) . ' ' . ($user_postarea_remaining != 1 ? 'medlemmar' : 'medlem'); ?></b>.</p>
+        <p>⚡️ Uppmuntra dina grannar och vänner att gå med!</p>
         <?php } ?>
         <?php if ($user_postarea_count >= 100) { ?>
         <p>💚 Hurra för dig och dina grannar!</p>
@@ -72,8 +73,10 @@ $user_postarea_remaining = 100 - $user_postarea_count;
     </div>
     <?php endif; ?>
 
-    <div class="columns"><div class="column1">↓ Postområde</div>
-    <div class="column2 small">Medlemmar ↓</div></div>
+    <div class="columns">
+        <div class="column1">↓ Postort</div>
+        <div class="column2">Medlemmar ↓</div>
+    </div>
     <hr>
 
     <?php foreach ($postarea_counts as $postarea => $count) : ?>

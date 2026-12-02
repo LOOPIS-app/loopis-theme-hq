@@ -80,7 +80,7 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
         <div class="post-list-post-meta">
             <p>🧡 Efterfrågat</p>
             <p>👥 <?php echo esc_html($postarea_members_count); if ($postarea_members_count != 1) { echo ' medlemmar'; } else { echo ' medlem'; } ?></p>
-            <p>📈 Väntar på 100 medlemmar...</p>
+            <p>📈 Väntar på <?php echo esc_html(100 - $postarea_members_count); ?> medlemmar...</p>
         </div>
     </div>
 </div><!--post-list-->
