@@ -1,6 +1,6 @@
 <?php
 /**
- * Output the current user's post area and member count.
+ * Output current user's matching area blog post or a requested area if no match is found.
  */
 
 if (!defined('ABSPATH')) {
@@ -75,7 +75,7 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
 <hr>
 <div class="post-list">
     <div class="post-list-post-big" onclick="window.location.href='<?php echo esc_url(home_url('/stats/?view=pages/postareas')); ?>';">
-        <div class="post-list-post-thumbnail-big"><?php the_post_thumbnail('thumbnail'); ?></div>
+        <div class="post-list-post-thumbnail-big"><img src="<?php echo esc_url(LOOPIS_THEME_HQ_URI . '/assets/img/area-missing.png'); ?>" alt="Efterfrågat område"></div>
         <div class="post-list-post-title-big"><?php echo esc_html($user_postarea); ?></div>
         <div class="post-list-post-meta">
             <p>🧡 Efterfrågat</p>
@@ -87,6 +87,7 @@ $postarea_members_count = get_postarea_member_count($user_postarea);
 <?php } ?>
 
 <?php
-error_log('DEBUG: user_postarea = ' . print_r($user_postarea, true));
-error_log('DEBUG: blog_post = ' . print_r($blog_post, true));
+// Debug for following up this new functionality
+error_log('DEBUG: User is viewing areas-pending.php');
+error_log('DEBUG: User has postarea "' . $user_postarea . '" and matching blog_post was = ' . ($blog_post ? 'found' : 'not found'));
 ?>
