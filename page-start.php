@@ -38,29 +38,29 @@ get_header(); ?>
             }
 
             // Member with the mainsite as primary blog
-            if ( $user_primary_blog == '1' ) {
+            elseif ( $user_primary_blog == 1 ) {
                 include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-pending.php';
                 include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-member.php';
             }
 
             // Member with a subsite as primary blog
-            elseif ( $user_primary_blog > '1' ) {
+            elseif ( $user_primary_blog > 1 ) {
                 include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-user.php';
                 include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-user.php';
             }
         }
 
-    // Member-pending
-    if (array_intersect(array('member_pending', 'member_earlier', 'member_archived'), $user_roles)) {
-        include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-pending.php';    
-        include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-member-pending.php';
-    }
+        // Member-pending
+        elseif (array_intersect(array('member_pending', 'member_earlier', 'member_archived'), $user_roles)) {
+            include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-pending.php';    
+            include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-member-pending.php';
+        }
 
-    // Administrator
-    if (current_user_can('manage_options')) { 
-        include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-user.php';
-        include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-user.php';
-    }
+        // Administrator
+        elseif (current_user_can('manage_options')) { 
+            include LOOPIS_THEME_HQ_DIR . '/includes/output/front-page/areas-user.php';
+            include LOOPIS_THEME_HQ_DIR . '/includes/output/faq/faq-user.php';
+        }
     endif;
 
     // Visitor output
